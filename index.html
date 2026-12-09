@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4E342E">
+  <meta name="description" content="Mission Sauvetage de Noël / Christmas Rescue Mission — escape game familial en 4 épreuves.">
+  <title>Mission Sauvetage de Noël · Christmas Rescue Mission</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <!-- Neige d'arrière-plan -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ===================== HUD ===================== -->
+  <header id="hud">
+    <button class="hud-brand" id="hud-home" type="button" data-i18n-attr="title:hud.home;aria-label:hud.home">
+      <span class="hud-emoji" aria-hidden="true">🎅</span>
+      <span class="hud-title" data-i18n="hud.title"></span>
+    </button>
+
+    <nav class="hud-nav" data-i18n-attr="aria-label:hud.progress">
+      <ol class="hud-steps" id="hud-steps">
+        <li><button type="button" class="hud-step" data-step="1"><span class="dot">1</span><span class="lbl" data-i18n="hud.step1" data-i18n-mode="inline">Course</span></button></li>
+        <li><button type="button" class="hud-step" data-step="2"><span class="dot">2</span><span class="lbl" data-i18n="hud.step2" data-i18n-mode="inline">Cuisine</span></button></li>
+        <li><button type="button" class="hud-step" data-step="3"><span class="dot">3</span><span class="lbl" data-i18n="hud.step3" data-i18n-mode="inline">Porte</span></button></li>
+        <li><button type="button" class="hud-step" data-step="4"><span class="dot">4</span><span class="lbl" data-i18n="hud.step4" data-i18n-mode="inline">Pompage</span></button></li>
+        <li><button type="button" class="hud-step" data-step="5"><span class="dot">🎁</span><span class="lbl" data-i18n="hud.step5" data-i18n-mode="inline">Surprise</span></button></li>
+      </ol>
+    </nav>
+
+    <div class="hud-tools">
+      <button class="btn btn-ghost btn-small hud-restart" id="btn-restart" type="button" hidden
+              data-i18n="hud.restart" data-i18n-attr="title:hud.restartTitle"></button>
+      <button class="hud-btn" id="btn-mute" type="button">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="screen" id="screen-home" aria-labelledby="home-title">
+      <div class="home-card">
+        <div class="home-hero" aria-hidden="true">
+          <span class="hero-item">🦌</span><span class="hero-item">🛷</span><span class="hero-item">🎅</span>
+        </div>
+        <p class="title-kicker" data-i18n="home.kicker" data-i18n-mode="inline"></p>
+        <h1 class="game-title" id="home-title">
+          <span class="bi-fr">Mission<br><span class="gold">Sauvetage de Noël</span></span>
+          <span class="bi-en title-en" lang="en">Christmas Rescue Mission</span>
+        </h1>
+        <div class="story" data-i18n-html="home.story"></div>
+        <div class="home-actions">
+          <button class="btn btn-red btn-xl" id="btn-play" type="button" data-i18n="home.play"></button>
+          <button class="btn btn-ghost btn-small" id="btn-reset" type="button" data-i18n="home.reset" data-i18n-mode="inline"></button>
+          <p class="home-meta" id="home-meta" data-i18n="home.meta"></p>
+          <p class="small-screen" data-i18n="home.smallScreen"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CINÉMATIQUE D'INTRODUCTION ===================== -->
+    <section class="screen screen-intro" id="screen-intro" aria-label="Introduction">
+      <div class="intro-root" id="intro-root"></div>
+    </section>
+
+    <!-- ===================== ÉPREUVE 1 ===================== -->
+    <section class="screen" id="screen-game1" aria-labelledby="g1-title">
+      <div class="stage-header">
+        <div class="stage-badge" aria-hidden="true">🏃</div>
+        <div class="stage-info">
+          <p class="stage-kicker" data-i18n="g1.kicker" data-i18n-mode="inline"></p>
+          <h2 id="g1-title" data-i18n="g1.title"></h2>
+          <p class="stage-story" data-i18n="g1.story" data-i18n-mode="cols"></p>
+          <p class="stage-help" data-i18n-html="g1.help" data-i18n-mode="cols"></p>
+        </div>
+      </div>
+      <div class="game-area" id="game1-root"></div>
+    </section>
+
+    <!-- ===================== ÉPREUVE 2 ===================== -->
+    <section class="screen" id="screen-game2" aria-labelledby="g2-title">
+      <div class="stage-header">
+        <div class="stage-badge" aria-hidden="true">🥕</div>
+        <div class="stage-info">
+          <p class="stage-kicker" data-i18n="g2.kicker" data-i18n-mode="inline"></p>
+          <h2 id="g2-title" data-i18n="g2.title"></h2>
+          <p class="stage-story" data-i18n="g2.story" data-i18n-mode="cols"></p>
+          <p class="stage-help" data-i18n-html="g2.help" data-i18n-mode="cols"></p>
+        </div>
+      </div>
+      <div class="game-area" id="game2-root"></div>
+    </section>
+
+    <!-- ===================== ÉPREUVE 3 ===================== -->
+    <section class="screen" id="screen-game3" aria-labelledby="g3-title">
+      <div class="stage-header">
+        <div class="stage-badge" aria-hidden="true">🔐</div>
+        <div class="stage-info">
+          <p class="stage-kicker" data-i18n="g3.kicker" data-i18n-mode="inline"></p>
+          <h2 id="g3-title" data-i18n="g3.title"></h2>
+          <p class="stage-story" data-i18n="g3.story" data-i18n-mode="cols"></p>
+          <p class="stage-help" data-i18n-html="g3.help" data-i18n-mode="cols"></p>
+        </div>
+      </div>
+      <div class="game-area" id="game3-root"></div>
+    </section>
+
+    <!-- ===================== ÉPREUVE 4 ===================== -->
+    <section class="screen" id="screen-game4" aria-labelledby="g4-title">
+      <div class="stage-header">
+        <div class="stage-badge" aria-hidden="true">🚿</div>
+        <div class="stage-info">
+          <p class="stage-kicker" data-i18n="g4.kicker" data-i18n-mode="inline"></p>
+          <h2 id="g4-title" data-i18n="g4.title"></h2>
+          <p class="stage-story" data-i18n="g4.story" data-i18n-mode="cols"></p>
+          <p class="stage-help" data-i18n-html="g4.help" data-i18n-mode="cols"></p>
+        </div>
+      </div>
+      <div class="game-area" id="game4-root"></div>
+    </section>
+
+    <!-- ===================== VICTOIRE ===================== -->
+    <section class="screen" id="screen-victory" aria-labelledby="victory-title">
+      <div class="victory-sky" aria-hidden="true">
+        <div class="victory-stars" id="victory-stars"></div>
+        <div class="moon"></div>
+        <div class="sleigh-fly">
+          <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+            <g class="trail">
+              <circle cx="4" cy="118" r="2.5" fill="#FBC02D"/>
+              <circle cx="-14" cy="126" r="2" fill="#FFFDF9"/>
+              <circle cx="-30" cy="122" r="3" fill="#FBC02D"/>
+              <circle cx="-48" cy="132" r="1.6" fill="#FFFDF9"/>
+              <circle cx="-64" cy="128" r="2.4" fill="#FBC02D"/>
+            </g>
+            <path d="M150 82 Q190 74 214 76 Q250 66 292 62" fill="none" stroke="#FBC02D" stroke-width="2"/>
+            <g class="reindeer r2" transform="translate(176 62)">
+              <ellipse cx="30" cy="30" rx="24" ry="11" fill="#8D6E63"/>
+              <path d="M48 26 L58 8 L66 10 L58 30 Z" fill="#8D6E63"/>
+              <ellipse cx="64" cy="8" rx="9" ry="6" fill="#8D6E63"/>
+              <path d="M14 36 L4 48 M20 38 L16 52 M42 36 L52 46 M46 36 L58 42" stroke="#6D4C41" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <ellipse cx="7" cy="27" rx="4" ry="3" fill="#FFFDF9"/>
+              <path d="M60 3 L56 -8 L52 -12 M56 -8 L60 -14 M64 2 L66 -10 L62 -14 M66 -10 L71 -13" stroke="#5D4037" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <circle cx="66" cy="6" r="1.4" fill="#212121"/>
+              <circle cx="73" cy="9" r="3" fill="#3E2723"/>
+              <path d="M38 20 L38 40" stroke="#C62828" stroke-width="4"/>
+              <circle cx="38" cy="42" r="3" fill="#FBC02D"/>
+            </g>
+            <g class="reindeer r1" transform="translate(262 48)">
+              <ellipse cx="30" cy="30" rx="24" ry="11" fill="#8D6E63"/>
+              <path d="M48 26 L58 8 L66 10 L58 30 Z" fill="#8D6E63"/>
+              <ellipse cx="64" cy="8" rx="9" ry="6" fill="#8D6E63"/>
+              <path d="M14 36 L4 48 M20 38 L16 52 M42 36 L52 46 M46 36 L58 42" stroke="#6D4C41" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <ellipse cx="7" cy="27" rx="4" ry="3" fill="#FFFDF9"/>
+              <path d="M60 3 L56 -8 L52 -12 M56 -8 L60 -14 M64 2 L66 -10 L62 -14 M66 -10 L71 -13" stroke="#5D4037" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <circle cx="66" cy="6" r="1.4" fill="#212121"/>
+              <circle class="red-nose" cx="73" cy="9" r="3.6" fill="#FF3D3D"/>
+              <path d="M38 20 L38 40" stroke="#C62828" stroke-width="4"/>
+              <circle cx="38" cy="42" r="3" fill="#FBC02D"/>
+            </g>
+            <g class="sleigh">
+              <ellipse cx="52" cy="62" rx="28" ry="26" fill="#8D6E63"/>
+              <rect x="30" y="30" width="18" height="16" rx="2" fill="#1B5E20"/>
+              <rect x="38" y="30" width="3" height="16" fill="#FBC02D"/>
+              <rect x="48" y="34" width="16" height="14" rx="2" fill="#FBC02D"/>
+              <rect x="55" y="34" width="3" height="14" fill="#C62828"/>
+              <rect x="40" y="18" width="14" height="13" rx="2" fill="#C62828"/>
+              <rect x="46" y="18" width="2.5" height="13" fill="#FFFDF9"/>
+              <ellipse cx="92" cy="74" rx="22" ry="20" fill="#C62828"/>
+              <circle cx="96" cy="48" r="11" fill="#F8D3B5"/>
+              <path d="M86 50 Q88 70 98 68 Q110 66 107 50 Q98 56 86 50 Z" fill="#FFFDF9"/>
+              <circle cx="104" cy="48" r="3" fill="#E57373"/>
+              <circle cx="99" cy="44" r="1.5" fill="#3E2723"/>
+              <path d="M85 42 Q90 22 72 26 Q92 28 108 40 Z" fill="#C62828"/>
+              <rect x="84" y="38" width="26" height="6" rx="3" fill="#FFFDF9"/>
+              <circle cx="72" cy="27" r="4" fill="#FFFDF9"/>
+              <path d="M14 52 Q6 52 8 64 L16 96 Q20 104 32 104 L126 104 Q146 104 150 84 L154 70 Q156 64 148 66 L140 80 L40 80 L34 56 Q30 50 14 52 Z" fill="#C62828" stroke="#FBC02D" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M30 92 L130 92" stroke="#FBC02D" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <path d="M40 104 L40 118 M120 104 L120 118" stroke="#FBC02D" stroke-width="3"/>
+              <path d="M14 118 L140 118 Q160 118 162 104 Q163 96 156 96" fill="none" stroke="#FBC02D" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+      <div class="victory-card">
+        <p class="title-kicker" data-i18n="victory.kicker" data-i18n-mode="inline"></p>
+        <h2 id="victory-title" data-i18n="victory.title"></h2>
+        <p class="victory-text" data-i18n="victory.text"></p>
+        <button class="btn btn-gold btn-xl btn-shine" id="btn-video" type="button" data-i18n="victory.video"></button>
+        <button class="btn btn-ghost btn-small" id="btn-replay" type="button" data-i18n="victory.replay" data-i18n-mode="inline"></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modale : épreuve réussie + transition narrative -->
+  <div class="modal" id="modal-clear" hidden>
+    <div class="modal-card clear-card" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+      <div class="clear-badge" id="clear-badge">⭐</div>
+      <p class="clear-kicker" data-i18n="clear.kicker" data-i18n-mode="inline"></p>
+      <h3 class="clear-title" id="clear-title"></h3>
+      <div class="cutscene" id="cutscene" aria-hidden="true"></div>
+      <p class="clear-text" id="clear-text"></p>
+      <button class="btn btn-gold" id="clear-next" type="button"></button>
+    </div>
+  </div>
+
+  <!-- Modale : confirmation remise à zéro -->
+  <div class="modal" id="modal-confirm" hidden>
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="clear-badge">🧹</div>
+      <h3 class="clear-title" id="confirm-title" data-i18n="confirm.title"></h3>
+      <p class="clear-text" data-i18n="confirm.text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost-dark" id="confirm-no" type="button" data-i18n="confirm.no"></button>
+        <button class="btn btn-red" id="confirm-yes" type="button" data-i18n="confirm.yes"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : récompense (vidéo YouTube, ou message final si aucun ID) -->
+  <div class="modal" id="modal-video" hidden>
+    <div class="modal-card video-card" role="dialog" aria-modal="true" data-i18n-attr="aria-label:video.label">
+      <button class="modal-close" id="video-close" type="button" data-i18n-attr="aria-label:video.close;title:video.close">✕</button>
+      <div class="video-frame" id="video-frame">
+        <div class="video-holder" id="video-holder"></div>
+      </div>
+      <div class="video-congrats" id="video-congrats" hidden>
+        <div class="congrats-icon" aria-hidden="true">🎅🎁🎄</div>
+        <h3 data-i18n="video.congratsTitle"></h3>
+        <p data-i18n="video.congratsText"></p>
+        <button class="btn btn-gold" id="video-ok" type="button" data-i18n="video.ok" data-i18n-mode="inline"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rideau de transition -->
+  <div id="transition" aria-hidden="true"><div class="t-flake">❄</div></div>
+</body>
+</html>
