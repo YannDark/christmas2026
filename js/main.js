@@ -1,4 +1,4 @@
-const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
+const YOUTUBE_VIDEO_ID = "cMd3W5gRcQg";
 
 /* =========================================================
    main.js — Machine à états, sauvegarde, HUD, cinématique,
