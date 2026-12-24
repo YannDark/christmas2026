@@ -93,6 +93,7 @@ export function createSantaRun(ctx) {
           </div>
           <div class="run-meter"><strong class="rm-val">0</strong> / ${TARGET_M} m</div>
         </div>
+        <div class="run-stage">
         <div class="run-canvas-wrap">
           <canvas data-i18n-attr="aria-label:run.canvas"></canvas>
           <div class="run-overlay ov-ready">
@@ -111,6 +112,7 @@ export function createSantaRun(ctx) {
               <p class="oops-hint"><small data-i18n-html="run.retryHint"></small></p>
             </div>
           </div>
+        </div>
         </div>
         <p class="run-tip" data-i18n="run.tip"></p>
       </div>`;

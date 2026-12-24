@@ -255,6 +255,7 @@ export function createPumping(ctx) {
             <section class="phase phase-grid" hidden>
               <h3 data-i18n="pump.p2Title"></h3>
               <p data-i18n-html="pump.p2Text"></p>
+              <div class="board-fit">
               <div class="pipe-board">
                 <div class="board-tank" style="grid-row:${SRC_ROW + 1};grid-column:1">
                   <div class="tank-body"><div class="tank-level"></div><span class="tank-icon">🛢️</span></div>
@@ -268,6 +269,7 @@ export function createPumping(ctx) {
                   <span class="board-label" data-i18n="pump.hopper"></span>
                 </div>
                 <div class="gift-layer" aria-hidden="true"></div>
+              </div>
               </div>
             </section>
           </div>
